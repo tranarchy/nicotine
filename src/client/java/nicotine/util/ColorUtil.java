@@ -13,7 +13,7 @@ import net.minecraft.world.entity.vehicle.boat.ChestBoat;
 import net.minecraft.world.entity.vehicle.minecart.MinecartChest;
 import net.minecraft.world.entity.vehicle.minecart.MinecartHopper;
 import net.minecraft.world.level.block.entity.*;
-import nicotine.mod.mods.general.GUI;
+import nicotine.mod.mods.general.HUD;
 
 public class ColorUtil {
     public static final int FOREGROUND_COLOR = 0xFF626282;
@@ -106,7 +106,7 @@ public class ColorUtil {
     }
 
     public static int getPulsatingColor() {
-        return GUI.pulsatingColor.enabled ? changeBrightness(ColorUtil.ACTIVE_FOREGROUND_COLOR, getDynamicBrightnessVal()) : ColorUtil.ACTIVE_FOREGROUND_COLOR;
+        return HUD.border.value.equals("Pulsate") ? changeBrightness(ColorUtil.ACTIVE_FOREGROUND_COLOR, getDynamicBrightnessVal()) : ColorUtil.ACTIVE_FOREGROUND_COLOR;
     }
 
     public static int lerpValue(int value, int targetValue, double timeDivisor) {

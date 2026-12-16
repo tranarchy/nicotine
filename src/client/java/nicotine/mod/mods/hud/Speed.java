@@ -32,8 +32,9 @@ public class Speed extends HUDMod {
                 return true;
 
             double deltaX = mc.player.getX() - mc.player.xo;
+            double deltaY = mc.player.getY() - mc.player.yo;
             double deltaZ = mc.player.getZ() - mc.player.zo;
-            double speedVal = Math.sqrt(Math.pow(deltaX, 2) + Math.pow(deltaZ, 2)) * 20d * (unit.value.equals(unit.modes[0]) ? 3.6d : 1d);
+            double speedVal = Math.sqrt(Math.pow(deltaX, 2) + Math.pow(deltaY, 2) + Math.pow(deltaZ, 2)) * 20d * (unit.value.equals(unit.modes[0]) ? 3.6d : 1d);
 
             String speedText = String.format("speed %s%s %.1f%s", ChatFormatting.WHITE, HUD.separator.value, speedVal, unit.value);
             this.texts = List.of(speedText);

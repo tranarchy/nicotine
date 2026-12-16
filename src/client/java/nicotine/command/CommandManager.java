@@ -4,7 +4,6 @@ import nicotine.command.commands.*;
 import nicotine.events.SendMessageEvent;
 import nicotine.util.EventBus;
 import nicotine.util.Message;
-import org.apache.commons.lang3.SystemUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,9 +26,6 @@ public class CommandManager {
         add(new Echest());
         add(new Wp());
         add(new Friend());
-
-        if (SystemUtils.IS_OS_MAC)
-            add(new TouchBarCustom());
 
         EventBus.register(SendMessageEvent.class, event -> {
             if (!event.content.startsWith(prefix))

@@ -23,12 +23,16 @@ public class WaypointManager {
 
     public static List<Waypoint> waypoints = new ArrayList<>();
 
-    public static void add(String name, String dimension, String server, int x, int y, int z) {
+    public static void add(String name, String dimension, String server, int x, int y, int z, int index) {
         Waypoint waypoint = new Waypoint(name, dimension, server, x, y, z);
-        waypoints.add(waypoint);
+        waypoints.add(index, waypoint);
         if (Toast.waypoint.enabled)
             ToastWindowManager.add(String.format("%s waypoint added", name), (int)Toast.time.value * 20);
         WaypointManager.save();
+    }
+
+    public static void add(String name, String dimension, String server, int x, int y, int z) {
+        add(name, dimension, server, x, y, z, waypoints.size());
     }
 
     public static void add(String name) {
@@ -43,11 +47,15 @@ public class WaypointManager {
         WaypointManager.save();
     }
 
-    public static void remove(Waypoint waypoint) {
+    public static int remove(Waypoint waypoint) {
+        int index = waypoints.indexOf(waypoint);
+
         waypoints.remove(waypoint);
         if (Toast.waypoint.enabled)
             ToastWindowManager.add(String.format("%s waypoint removed", waypoint.name), (int)Toast.time.value * 20);
         WaypointManager.save();
+
+        return index;
     }
 
     public static void remove(String name) {

@@ -7,11 +7,11 @@ import nicotine.events.GuiRenderBeforeEvent;
 import nicotine.mod.ModCategory;
 import nicotine.mod.HUDMod;
 import nicotine.mod.option.ToggleOption;
-import nicotine.screens.clickgui.HUDScreen;
 import nicotine.util.ColorUtil;
 import nicotine.util.EventBus;
 import nicotine.util.Player;
-import nicotine.util.render.Render2D;
+import nicotine.util.render.render2d.Render2D;
+import nicotine.util.render.render2d.gui.screens.HUDScreen;
 
 import java.util.ArrayList;
 import java.util.Arrays;

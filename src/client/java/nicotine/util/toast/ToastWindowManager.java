@@ -33,7 +33,7 @@ public class ToastWindowManager {
     private static void rearrange() {
         for (int i = 0; i < toastWindows.size(); i++) {
             ToastWindow toastWindow = toastWindows.get(i);
-            toastWindow.y = toastWindow.height * i;
+            toastWindow.body.y = ((toastWindow.body.h + 1) * i) + 1;
         }
     }
 
@@ -42,21 +42,21 @@ public class ToastWindowManager {
             List<ToastWindow> toastWindowsToRemove = new ArrayList<>();
 
             for (ToastWindow toastWindow : toastWindows) {
-                final int finalPos = mc.getWindow().getGuiScaledWidth() - toastWindow.width - 1;
+                final int finalPos = mc.getWindow().getGuiScaledWidth() - toastWindow.body.w - 3;
 
                 if (toastWindow.expTime > 0) {
-                    if (toastWindow.x != finalPos) {
-                        toastWindow.x -= 10;
+                    if (toastWindow.body.x != finalPos) {
+                        toastWindow.body.x -= 10;
 
-                        if (toastWindow.x < finalPos)
-                            toastWindow.x = finalPos;
+                        if (toastWindow.body.x < finalPos)
+                            toastWindow.body.x = finalPos;
                         continue;
                     }
                 } else {
-                    if (toastWindow.x <= mc.getWindow().getGuiScaledWidth()) {
-                        toastWindow.x += 10;
+                    if (toastWindow.body.x <= mc.getWindow().getGuiScaledWidth()) {
+                        toastWindow.body.x += 10;
 
-                        if (toastWindow.x >= mc.getWindow().getGuiScaledWidth())
+                        if (toastWindow.body.x >= mc.getWindow().getGuiScaledWidth())
                             toastWindowsToRemove.add(toastWindow);
                     }
                 }

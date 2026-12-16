@@ -6,13 +6,11 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.world.item.Item;
 import nicotine.command.CommandManager;
-import nicotine.command.commands.TouchBarCustom;
 import nicotine.mod.HUDMod;
 import nicotine.mod.Mod;
 import nicotine.mod.ModCategory;
 import nicotine.mod.ModManager;
 import nicotine.mod.option.*;
-import nicotine.util.waypoint.Waypoint;
 
 import java.io.FileWriter;
 import java.io.IOException;
@@ -38,17 +36,6 @@ public class Settings {
             }
 
             settings.add("friends", friends);
-        }
-
-        JsonObject touchBarItems = new JsonObject();
-        for (String btnName : TouchBarCustom.customTouchBarItems.keySet()) {
-            JsonObject btnInfo = new JsonObject();
-            btnInfo.addProperty("executeString", TouchBarCustom.customTouchBarItems.get(btnName));
-            touchBarItems.add(btnName, btnInfo);
-        }
-
-        if (!TouchBarCustom.customTouchBarItems.isEmpty()) {
-            settings.add("touchBar", touchBarItems);
         }
 
         JsonObject categories = new JsonObject();
@@ -138,15 +125,6 @@ public class Settings {
             JsonArray friends = (JsonArray) settings.get("friends");
             for (JsonElement friend : friends.asList()) {
                 friendList.add(UUID.fromString(friend.getAsString()));
-            }
-        }
-
-        if (settings.has("touchBar")) {
-            JsonObject touchBarItems = (JsonObject) settings.get("touchBar");
-            for (String btn : touchBarItems.keySet()) {
-                JsonObject btnInfo = (JsonObject) touchBarItems.get(btn);
-
-                TouchBarCustom.customTouchBarItems.put(btn, btnInfo.get("executeString").getAsString());
             }
         }
 

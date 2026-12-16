@@ -86,6 +86,5 @@ publishing {
     }
 
     dependencies {
-        implementation 'ca.weblite:java-objc-bridge:1.2'
     }
 }

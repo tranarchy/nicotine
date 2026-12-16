@@ -7,7 +7,6 @@ import nicotine.mod.mods.misc.*;
 import nicotine.mod.mods.movement.*;
 import nicotine.mod.mods.player.*;
 import nicotine.mod.mods.render.*;
-import org.apache.commons.lang3.SystemUtils;
 
 import java.util.*;
 
@@ -92,9 +91,6 @@ public class ModManager {
         add(new SmartFocus());
         add(new AutoReconnect());
         add(new DiscordActivity());
-
-        if (SystemUtils.IS_OS_MAC)
-            add(new TouchBar());
 
         add(new Watermark());
         add(new Modules());

@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import nicotine.command.Command;
 import nicotine.events.ClientLevelTickEvent;
 import nicotine.mod.mods.render.Peek;
-import nicotine.screens.PeekScreen;
+import nicotine.util.render.render2d.gui.screens.PeekScreen;
 import nicotine.util.EventBus;
 import nicotine.util.Message;
 

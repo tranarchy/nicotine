@@ -7,7 +7,6 @@ import net.minecraft.client.gui.screens.inventory.SignEditScreen;
 import nicotine.events.ClientLevelTickEvent;
 import nicotine.mod.Mod;
 import nicotine.mod.ModCategory;
-import nicotine.screens.clickgui.element.button.InputText;
 import nicotine.util.EventBus;
 
 import static nicotine.util.Common.*;
@@ -30,7 +29,7 @@ public class FreeMove extends Mod {
         };
 
         EventBus.register(ClientLevelTickEvent.class, event -> {
-            if (!this.enabled || mc.gui.screen() == null || mc.gui.screen() instanceof ChatScreen || mc.gui.screen() instanceof SignEditScreen || InputText.selectedTextBox != null)
+            if (!this.enabled || mc.gui.screen() == null || mc.gui.screen() instanceof ChatScreen || mc.gui.screen() instanceof SignEditScreen)
                 return true;
 
             for (KeyMapping freeMoveKeybind : freeMoveKeybinds) {

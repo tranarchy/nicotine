@@ -11,7 +11,6 @@ import nicotine.mod.option.SliderOption;
 import nicotine.util.EventBus;
 import nicotine.util.FileUtil;
 import nicotine.util.render.GIFEntry;
-import nicotine.util.render.Render2D;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.io.FilenameUtils;
 import org.lwjgl.sdl.*;
@@ -95,8 +94,8 @@ public class GIF extends HUDMod {
         images = new DropDownOption("Images", gifDir.list()) {
             @Override
             public void select() {
-                Render2D.extractGIFImages(new File(String.format("%s/%s", modMetadata.getName(), this.value)));
-                NativeImage firstFrame = Render2D.gifImages.getFirst().nativeImage;
+                GIFEntry.extractGIFImages(new File(String.format("%s/%s", modMetadata.getName(), this.value)));
+                NativeImage firstFrame = GIFEntry.gifImages.getFirst().nativeImage;
                 width.value = firstFrame.getWidth();
                 height.value = firstFrame.getHeight();
             }
@@ -106,12 +105,12 @@ public class GIF extends HUDMod {
             if (!this.enabled || images.modes.length == 0)
                 return true;
 
-            if (Render2D.gifImages.isEmpty()) {
+            if (GIFEntry.gifImages.isEmpty()) {
                 images.select();
             }
 
             if (System.nanoTime() - prevTime >= Math.pow(10, 9) / fps.value) {
-                entryToDraw = Render2D.getGIFEntry();
+                entryToDraw = GIFEntry.getGIFEntry();
                 prevTime = System.nanoTime();
             }
             if (entryToDraw == null) {

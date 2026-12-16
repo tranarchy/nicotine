@@ -57,7 +57,7 @@ public class Set extends Command {
             }
 
             float valueToSet = Float.parseFloat(value);
-            if (valueToSet < sliderOption.minValue || valueToSet > sliderOption.maxValue) {
+            if (valueToSet < sliderOption.low || valueToSet > sliderOption.high) {
                 Message.sendWarning("Value is outside of valid range!");
                 return;
             }

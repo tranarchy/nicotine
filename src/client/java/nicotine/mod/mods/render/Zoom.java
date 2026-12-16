@@ -4,13 +4,13 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.OptionInstance;
 import net.minecraft.client.gui.screens.ChatScreen;
 import nicotine.events.MouseScrollEvent;
-import nicotine.screens.clickgui.BaseScreen;
 import nicotine.events.ClientLevelTickEvent;
 import nicotine.mod.Mod;
 import nicotine.mod.ModCategory;
 import nicotine.mod.option.SliderOption;
 import nicotine.util.EventBus;
 import nicotine.util.Keybind;
+import nicotine.util.render.render2d.gui.screens.BaseScreen;
 
 import static nicotine.util.Common.mc;
 
@@ -53,9 +53,9 @@ public class Zoom extends Mod {
 
         EventBus.register(MouseScrollEvent.class, event -> {
             if (Keybind.keyDown(keybind.keyCode)) {
-                if (event.cords.y == 1 && zoomFov.value > zoomFov.minValue) {
+                if (event.cords.y == 1 && zoomFov.value > zoomFov.low) {
                     zoomFov.value--;
-                } else if (event.cords.y == -1 && zoomFov.value < zoomFov.maxValue) {
+                } else if (event.cords.y == -1 && zoomFov.value < zoomFov.high) {
                     zoomFov.value++;
                 }
 

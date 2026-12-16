@@ -4,8 +4,8 @@ import nicotine.events.DisconnectEvent;
 import nicotine.mod.Mod;
 import nicotine.mod.ModCategory;
 import nicotine.mod.option.SliderOption;
-import nicotine.screens.clickgui.AutoReconnectScreen;
 import nicotine.util.EventBus;
+import nicotine.util.render.render2d.gui.screens.AutoReconnectScreen;
 
 import static nicotine.util.Common.mc;
 

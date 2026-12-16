@@ -14,11 +14,11 @@ import nicotine.mod.Mod;
 import nicotine.mod.ModCategory;
 import nicotine.mod.option.RGBOption;
 import nicotine.mod.option.ToggleOption;
-import nicotine.screens.PeekScreen;
+import nicotine.util.render.render2d.Render2D;
+import nicotine.util.render.render2d.gui.screens.PeekScreen;
 import nicotine.util.ColorUtil;
 import nicotine.util.EventBus;
 import nicotine.util.Keybind;
-import nicotine.util.render.Render2D;
 import org.joml.Matrix3x2fStack;
 
 import java.util.ArrayList;
