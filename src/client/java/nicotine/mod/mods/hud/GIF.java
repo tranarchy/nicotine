@@ -1,7 +1,7 @@
 package nicotine.mod.mods.hud;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import nicotine.events.GuiRenderBeforeEvent;
 import nicotine.mod.HUDMod;
 import nicotine.mod.ModCategory;
@@ -124,7 +124,7 @@ public class GIF extends HUDMod {
             final int posY = mc.getWindow().getGuiScaledHeight() - 80 - (int)height.value;
 
 
-            event.drawContext.blit(RenderPipelines.GUI_TEXTURED, entryToDraw.identifier, posX, posY, 0.0F, 0.0F, (int)width.value, (int)height.value, srcWidth, srcHeight, srcWidth, srcHeight);
+            event.drawContext.blit(GuiPipeline.TEXTURED, entryToDraw.identifier, posX, posY, 0.0F, 0.0F, (int)width.value, (int)height.value, srcWidth, srcHeight, srcWidth, srcHeight);
 
             return true;
         });

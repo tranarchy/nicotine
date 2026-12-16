@@ -13,17 +13,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Hud.class)
 public class HudMixin {
     @Inject(at = @At("HEAD"), method = "extractRenderState")
-    public void renderBefore(final GuiGraphicsExtractor graphics, final DeltaTracker deltaTracker, CallbackInfo info) {
+    public void renderBefore(final GuiGraphicsExtractor graphics, CallbackInfo info) {
         EventBus.post(new GuiRenderBeforeEvent(graphics));
     }
 
     @Inject(at = @At("TAIL"), method = "extractRenderState")
-    public void renderAfter(final GuiGraphicsExtractor graphics, final DeltaTracker deltaTracker, CallbackInfo info) {
+    public void renderAfter(final GuiGraphicsExtractor graphics, CallbackInfo info) {
         EventBus.post(new GuiRenderAfterEvent(graphics));
     }
 
     @Inject(at = @At("HEAD"), method = "extractEffects", cancellable = true)
-    private void extractEffects(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo info) {
+    private void extractEffects(GuiGraphicsExtractor guiGraphics, CallbackInfo info) {
         boolean result = EventBus.post(new RenderStatusEffectsOverlayEvent());
 
         if(!result) {
@@ -32,7 +32,7 @@ public class HudMixin {
     }
 
     @Inject(at = @At("HEAD"), method = "extractCrosshair", cancellable = true)
-    private void extractCrosshair(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo info) {
+    private void extractCrosshair(GuiGraphicsExtractor guiGraphics, CallbackInfo info) {
         boolean result = EventBus.post(new RenderCrosshairEvent(guiGraphics));
 
         if (!result) {
@@ -41,7 +41,7 @@ public class HudMixin {
     }
 
     @Inject(at = @At("HEAD"), method = "extractCameraOverlays", cancellable = true)
-    private void extractCameraOverlays(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker, CallbackInfo info) {
+    private void extractCameraOverlays(GuiGraphicsExtractor guiGraphics, CallbackInfo info) {
         boolean result = EventBus.post(new RenderMiscOverlaysEvent());
 
         if(!result) {

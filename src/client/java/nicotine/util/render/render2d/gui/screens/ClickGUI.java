@@ -1,7 +1,6 @@
 package nicotine.util.render.render2d.gui.screens;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
 import nicotine.mod.Mod;
 import nicotine.mod.ModCategory;
@@ -12,7 +11,6 @@ import nicotine.util.render.render2d.gui.*;
 import nicotine.util.render.render2d.gui.element.window.Window;
 import nicotine.util.render.render2d.gui.element.window.ColorSelection;
 import nicotine.util.render.render2d.gui.element.window.ItemSelection;
-import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -74,7 +72,7 @@ public class ClickGUI extends BaseScreen {
                 default -> String.format("MB%d", keyCode - 1000);
             };
         } else {
-            keybind = InputConstants.getKey(new KeyEvent(keyCode, 0, 0)).getDisplayName().getString();
+            keybind = InputConstants.getKey(new KeyEvent(keyCode, 0, 0, false)).getDisplayName().getString();
         }
 
         String keyBindText = "";
@@ -91,7 +89,7 @@ public class ClickGUI extends BaseScreen {
     }
 
     @Override
-    public void draw(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    public void draw() {
         subWindows(ctx);
 
         if (window(ctx, window)) this.onClose();

@@ -30,7 +30,7 @@ public class HUDScreen extends BaseScreen {
     private Map.Entry<Window, HUDMod> floatingHUDMod = null;
 
     @Override
-    public void draw(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    public void draw() {
         subWindows(ctx);
         clearSubWindows(ctx);
 
@@ -133,7 +133,6 @@ public class HUDScreen extends BaseScreen {
                 }
 
                 if (draggedRect != null)
-                    //if (hudMod.texts.size() > 1) draggedRect.w += 8;
                     floatingHUDMod = Map.entry(new Window(ctx, "", draggedRect, style().attributes(Attributes.DRAGGABLE.get())), hudMod);
             }
         }
@@ -151,7 +150,7 @@ public class HUDScreen extends BaseScreen {
             if (mc.gui.screen() instanceof HUDScreen)
                 return true;
 
-            extractRenderState(event.drawContext, 0, 0, 0);
+            extractRenderState(event.drawContext);
 
             return true;
         });

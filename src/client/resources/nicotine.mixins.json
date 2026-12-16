@@ -29,7 +29,7 @@
         "PlayerTabOverlayMixin",
         "RenderTypeMixin",
         "ScreenEffectRendererMixin",
-        "ClientSuggestionProviderMixin",
+        "ClientSuggestionContextMixin",
         "ToastManagerMixin",
         "UnitDoubleMixin",
         "CameraMixin",
@@ -39,7 +39,8 @@
         "HudMixin",
         "ParticleEngineMixin",
         "WeatherEffectRendererMixin",
-        "FluidRendererMixin"
+        "FluidRendererMixin",
+        "SlotWidgetMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1,

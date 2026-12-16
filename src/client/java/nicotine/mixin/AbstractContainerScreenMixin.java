@@ -1,11 +1,12 @@
 package nicotine.mixin;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.inventory.Slot;
 import nicotine.events.AbstractContainerScreenTickEvent;
 import nicotine.events.RenderTooltipEvent;
 import nicotine.util.EventBus;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -16,14 +17,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class AbstractContainerScreenMixin {
 
     @Shadow
-    protected Slot hoveredSlot;
+    protected abstract @Nullable SlotWidget getHoveredSlot();
 
-    @Inject(at = @At("HEAD"), method = "extractTooltip", cancellable = true)
-    protected void extractTooltip(GuiGraphicsExtractor drawContext, int x, int y, CallbackInfo info) {
-        boolean result = EventBus.post(new RenderTooltipEvent(drawContext, x, y, hoveredSlot));
+    @Inject(at = @At("TAIL"), method = "extractContents")
+    protected void extractContents(GuiGraphicsExtractor drawContext, CallbackInfo info) {
+        SlotWidget slotWidget = getHoveredSlot();
 
-        if (!result)
-            info.cancel();
+        if (slotWidget == null)
+            return;
+
+        EventBus.post(new RenderTooltipEvent(drawContext, slotWidget.slot()));
     }
 
     @Inject(at = @At("HEAD"), method = "tick")

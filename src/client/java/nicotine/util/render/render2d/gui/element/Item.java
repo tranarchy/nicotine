@@ -5,6 +5,8 @@ import nicotine.util.render.render2d.gui.Style;
 import nicotine.util.render.render2d.gui.Context;
 import nicotine.util.render.render2d.gui.Rect;
 
+import java.util.List;
+
 import static nicotine.util.Common.mc;
 
 public class Item extends RectElement {
@@ -19,7 +21,7 @@ public class Item extends RectElement {
         super.draw();
 
         if (ctx.hoveredElement == this.id) {
-            ctx.guiGraphics.setComponentTooltipForNextFrame(mc.font, itemStack.getItemName().toFlatList(), ctx.mousePos.x + 3, ctx.mousePos.y + 3);
+            ctx.guiGraphics.setComponentTooltipForNextFrame(mc.font, List.of(itemStack.getItemName()), ctx.mousePos.x + 3, ctx.mousePos.y + 3);
         }
 
         ctx.guiGraphics.fakeItem(itemStack, body.x, body.y);

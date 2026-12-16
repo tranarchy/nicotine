@@ -1,8 +1,10 @@
 package nicotine.util.render;
 
 import com.mojang.blaze3d.platform.NativeImage;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.*;
+import net.minecraft.client.resources.metadata.texture.TextureMetadataSection;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.packs.resources.ResourceManager;
 import org.jspecify.annotations.Nullable;
 
 import javax.imageio.ImageIO;
@@ -65,8 +67,15 @@ public class GIFEntry {
 
                 NativeImage nativeImage = NativeImage.read(bytes);
 
-                DynamicTexture dynamicTexture = new DynamicTexture(() -> identifierPath, nativeImage);
-                mc.getTextureManager().register(identifier, dynamicTexture);
+                TextureContents textureContents = new TextureContents(nativeImage, new TextureMetadataSection(false, false, MipmapStrategy.MEAN, 0.0F));
+                TextureProvider2d textureProvider2d = new TextureProvider2d() {
+                  @Override
+                  public TextureContents prepareState(final ResourceManager resourceManager, final Identifier identifier) throws IOException {
+                      return textureContents;
+                  }
+                };
+
+                mc.getTextureManager().registerProvider(identifier, textureProvider2d);
 
                 gifImages.add(new GIFEntry(identifier, nativeImage, bytes));
             }

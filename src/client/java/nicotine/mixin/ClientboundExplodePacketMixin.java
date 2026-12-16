@@ -17,18 +17,18 @@ import java.util.Optional;
 public class ClientboundExplodePacketMixin {
 
     @Shadow
-    Optional<Vec3> playerKnockback;
+    Vec3 center;
 
     @Inject(at = @At("HEAD"), method = "handle", cancellable = true)
     public void handle(ClientGamePacketListener clientGamePacketListener, CallbackInfo info) {
         boolean result;
 
-        if (playerKnockback.isPresent()) {
-            Vec3 kb = playerKnockback.get();
-            result = EventBus.post(new ExplosionKnockbackEvent(kb.x, kb.y, kb.z));
-        } else {
-            result =  EventBus.post(new ExplosionKnockbackEvent(0, 0, 0));
-        }
+        //if (center != null) {
+         //   Vec3 kb = center;
+        //    result = EventBus.post(new ExplosionKnockbackEvent(kb.x, kb.y, kb.z));
+        //} else {
+            result = EventBus.post(new ExplosionKnockbackEvent(0, 0, 0));
+        //}
 
         if (!result) {
             info.cancel();

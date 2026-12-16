@@ -1,6 +1,6 @@
 package nicotine.util.render.render2d.gui.element;
 
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import nicotine.util.render.render2d.gui.Style;
 import nicotine.util.render.render2d.gui.Context;
@@ -43,6 +43,6 @@ public class Texture extends RectElement {
     @Override
     public void draw() {
         super.draw();
-        ctx.guiGraphics.blit(RenderPipelines.GUI_TEXTURED, textureIdentifier, this.body.x, this.body.y, u, v, this.body.w, this.body.h, this.srcW, this.srcH, this.textureW, this.textureH);
+        ctx.guiGraphics.blit(GuiPipeline.TEXTURED, textureIdentifier, this.body.x, this.body.y, u, v, this.body.w, this.body.h, this.srcW, this.srcH, this.textureW, this.textureH);
     }
 }

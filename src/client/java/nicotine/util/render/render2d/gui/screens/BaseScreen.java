@@ -3,19 +3,18 @@ package nicotine.util.render.render2d.gui.screens;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.blockentity.AbstractEndPortalRenderer;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.network.chat.Component;
 import nicotine.mod.mods.general.GUI;
 import nicotine.util.Settings;
 import nicotine.util.render.render2d.gui.Context;
-import org.jetbrains.annotations.NotNull;
 import org.joml.Vector2i;
 
 import static nicotine.util.Common.mc;
@@ -81,26 +80,30 @@ public abstract class BaseScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(@NotNull GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         if (GUI.blur.enabled) {
-            this.extractBlurredBackground(context);
-            this.extractMenuBackground(context);
+            this.extractBlurredBackground(guiGraphics);
+            this.extractMenuBackground(guiGraphics);
         }
 
         if (mc.level == null) {
             TextureManager textureManager = Minecraft.getInstance().getTextureManager();
-            AbstractTexture endSkyTexture = textureManager.getTexture(AbstractEndPortalRenderer.END_SKY_LOCATION);
-            AbstractTexture endPortalTexture = textureManager.getTexture(AbstractEndPortalRenderer.END_PORTAL_LOCATION);
-            TextureSetup textureSetup = TextureSetup.doubleTexture(endSkyTexture.getTextureView(), endSkyTexture.getSampler(), endPortalTexture.getTextureView(), endPortalTexture.getSampler());
-            context.fill(RenderPipelines.END_PORTAL, textureSetup, 0, 0, this.width, this.height);
+            TextureHandle skyTexture = textureManager.getTexture(AbstractEndPortalRenderer.END_SKY_LOCATION);
+            TextureHandle portalTexture = textureManager.getTexture(AbstractEndPortalRenderer.END_PORTAL_LOCATION);
+            TextureSetup textureSetup = TextureSetup.doubleTexture(skyTexture.textureView(), skyTexture.sampler(), portalTexture.textureView(), portalTexture.sampler());
+            guiGraphics.fill(GuiPipeline.END_PORTAL, textureSetup, 0, 0, this.width, this.height);
         }
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float delta) {
+    public void mouseMoved(double mouseX, double mouseY) {
+        this.ctx.mousePos = new Vector2i((int)mouseX, (int)mouseY);
+    }
+
+    @Override
+    public void extractRenderState(final GuiGraphicsExtractor guiGraphics) {
         this.ctx.guiGraphics = guiGraphics;
-        this.ctx.mousePos = new Vector2i(mouseX, mouseY);
-        draw(guiGraphics, mouseX, mouseY);
+        draw();
         this.ctx.mouseInput = -1;
         this.ctx.mouseInputDrag = -1;
         this.ctx.hoveredElement = -1;
@@ -110,5 +113,5 @@ public abstract class BaseScreen extends Screen {
         this.ctx.lastMousePos = this.ctx.mousePos;
     }
 
-    public abstract void draw(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY);
+    public abstract void draw();
 }

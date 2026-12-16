@@ -185,7 +185,7 @@ public class WaypointScreen extends BaseScreen {
     }
 
     @Override
-    public void draw(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    public void draw() {
         if (displayListWindow)
             listWindow();
         else

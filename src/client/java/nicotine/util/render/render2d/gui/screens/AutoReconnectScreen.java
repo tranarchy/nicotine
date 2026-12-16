@@ -29,7 +29,7 @@ public class AutoReconnectScreen extends BaseScreen {
     }
 
     @Override
-    public void draw(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
+    public void draw() {
         if (window(ctx, window)) this.onClose();
 
         ctx.body.y += 5;

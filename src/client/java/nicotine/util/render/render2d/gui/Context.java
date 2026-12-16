@@ -31,7 +31,7 @@ public class Context {
 
     public Context() {
         this.guiGraphics = null;
-        this.mousePos = null;
+        this.mousePos = new Vector2i(0, 0);
         this.lastMousePos = null;
         this.draggedElement = -1;
         this.focusedElement = -1;

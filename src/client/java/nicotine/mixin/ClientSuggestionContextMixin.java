@@ -1,6 +1,6 @@
 package nicotine.mixin;
 
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
 import nicotine.command.Command;
 import nicotine.command.CommandManager;
 import org.spongepowered.asm.mixin.Mixin;
@@ -10,10 +10,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.Collection;
 
-@Mixin(ClientSuggestionProvider.class)
-public class ClientSuggestionProviderMixin {
-    @Inject(method = "getCustomTabSuggestions", at = @At("RETURN"), cancellable = true)
-    public void getCustomTabSuggestions(CallbackInfoReturnable<Collection<String>> infoReturnable) {
+@Mixin(ClientSuggestionContext.class)
+public class ClientSuggestionContextMixin {
+    @Inject(method = "customTabSuggestions", at = @At("RETURN"), cancellable = true)
+    public void customTabSuggestions(CallbackInfoReturnable<Collection<String>> infoReturnable) {
         Collection<String> suggestions =  infoReturnable.getReturnValue();
 
         for (Command command : CommandManager.commands) {

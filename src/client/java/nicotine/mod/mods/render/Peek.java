@@ -57,6 +57,9 @@ public class Peek extends Mod {
                 return true;
 
             if (event.focusedSlot != null) {
+                int x = (int)mc.mouseHandler.getScaledXPos(mc.getWindow());
+                int y = (int)mc.mouseHandler.getScaledYPos(mc.getWindow());
+
                 ItemStack focusedStack = event.focusedSlot.getItem();
 
                 if ((focusedStack.is(ItemTags.SHULKER_BOXES) && shulker.enabled) || (focusedStack.getItem() == Items.ENDER_CHEST && enderChest.enabled) && echestWasOpened) {
@@ -79,8 +82,8 @@ public class Peek extends Mod {
                         mc.gui.setScreen(new PeekScreen(focusedStack.getHoverName(), peekInventory));
                     }
 
-                    int posX = event.x + (SLOT_WIDTH / 2);
-                    int posY = event.y;
+                    int posX = x + (SLOT_WIDTH / 2);
+                    int posY = y;
 
                     int itemIndex = 0;
 
@@ -114,7 +117,7 @@ public class Peek extends Mod {
                             itemIndex++;
                         }
 
-                        posX = event.x + (SLOT_WIDTH / 2);
+                        posX = x + (SLOT_WIDTH / 2);
                         posY += SLOT_WIDTH;
                     }
 

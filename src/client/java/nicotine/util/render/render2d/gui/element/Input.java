@@ -31,7 +31,7 @@ public class Input extends Label {
         } else if (key == InputConstants.KEY_BACKSPACE && !this.text.isEmpty()) {
            this.text = this.text.substring(0,  this.text.length() - 1);
         } else {
-            String input = InputConstants.getKey(new KeyEvent(key, 0, 0)).getDisplayName().getString();
+            String input = InputConstants.getKey(new KeyEvent(key, 0, 0, false)).getDisplayName().getString();
 
             if (input.length() < 2 && (this.regex.isEmpty() || String.format("%s%s", this.text, input).matches(this.regex))) {
                 if (ctx.keyInput.modifiers() != 1)

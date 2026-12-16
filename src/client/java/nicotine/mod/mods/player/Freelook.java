@@ -46,11 +46,11 @@ public class Freelook extends Mod {
 
             xRot += xDelta;
             yRot += yDelta;
-            xRot = Mth.clamp(xRot, -90.0F, 90.0F);
+            xRot = Math.clamp(xRot, -90.0F, 90.0F);
 
             xRotO += xDelta;
             yRotO += yDelta;
-            xRotO = Mth.clamp(this.xRotO, -90.0F, 90.0F);
+            xRotO = Math.clamp(this.xRotO, -90.0F, 90.0F);
 
             return false;
         });
