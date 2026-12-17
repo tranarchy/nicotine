@@ -7,7 +7,7 @@ import menthol.mod.ModCategory;
 import menthol.mod.option.SliderOption;
 import menthol.mod.option.ToggleOption;
 import menthol.util.EventBus;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 
 import java.util.Arrays;
 
@@ -54,7 +54,7 @@ public class ThirdPerson extends Mod {
         final double CAMERA_DISTANCE = 4.0;
 
         if (mc.level != null) {
-            Player.setAttribute(Attributes.CAMERA_DISTANCE, this.enabled ? distance.value : CAMERA_DISTANCE);
+            PlayerUtil.setAttribute(Attributes.CAMERA_DISTANCE, this.enabled ? distance.value : CAMERA_DISTANCE);
         }
     }
 }

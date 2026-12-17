@@ -3,7 +3,7 @@ package menthol.command.commands;
 import net.minecraft.ChatFormatting;
 import menthol.command.Command;
 import menthol.util.Message;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 import menthol.util.waypoint.Waypoint;
 import menthol.util.waypoint.WaypointManager;
 
@@ -37,7 +37,7 @@ public class Wp extends Command {
                     int x = Integer.parseInt(splitCommand[3]);
                     int y = Integer.parseInt(splitCommand[4]);
                     int z = Integer.parseInt(splitCommand[5]);
-                    WaypointManager.add(waypoint, Player.getDimension(), currentServer.ip, x, y, z);
+                    WaypointManager.add(waypoint, PlayerUtil.getDimension(), currentServer.ip, x, y, z);
                     Message.sendInfo("Waypoint added");
                 } catch (NumberFormatException e) {
                     Message.sendWarning("Coordinate was not a number! (.help)");

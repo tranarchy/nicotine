@@ -16,7 +16,7 @@ import menthol.mod.ModCategory;
 import menthol.util.BlockEntityUtil;
 import menthol.util.EventBus;
 import menthol.util.Message;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 import menthol.util.render.Render3D;
 import menthol.util.math.BoxUtil;
 
@@ -61,7 +61,7 @@ public class ActiveSpawner extends Mod {
                 return true;
             
             for (BlockPos blockPos : activeSpawners) {
-                if (Player.isPositionInRenderDistance(Vec3.atCenterOf(blockPos))) {
+                if (PlayerUtil.isPositionInRenderDistance(Vec3.atCenterOf(blockPos))) {
                     Render3D.drawFilledBox(event.submitNodeStorage, event.camera, event.matrixStack, BoxUtil.getBlockBoundingBoxf(blockPos), CommonColors.GREEN);
                 }
             }

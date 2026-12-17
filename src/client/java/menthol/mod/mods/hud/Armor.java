@@ -9,7 +9,7 @@ import menthol.events.GuiRenderAfterEvent;
 import menthol.mod.ModCategory;
 import menthol.mod.HUDMod;
 import menthol.util.EventBus;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 
 import java.util.HashMap;
 import java.util.List;
@@ -33,7 +33,7 @@ public class Armor extends HUDMod {
 
             HashMap<Integer, Integer> armorCount= new HashMap<>();
 
-            List<ItemStack> armorItems = Player.getArmorItems();
+            List<ItemStack> armorItems = PlayerUtil.getArmorItems();
 
             ItemStack chestplate = armorItems.get(2);
 

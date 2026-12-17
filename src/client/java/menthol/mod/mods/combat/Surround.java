@@ -39,10 +39,10 @@ public class Surround extends Mod {
     @Override
     protected void init() {
         EventBus.register(ClientLevelTickEvent.class, event -> {
-            if (!this.enabled || (!mc.player.onGround() && !inAir.enabled) || Player.isBusy())
+            if (!this.enabled || (!mc.player.onGround() && !inAir.enabled) || PlayerUtil.isBusy())
                 return true;
 
-            List<BlockPos> surroundBlocks = Player.getSurroundBlocks(mc.player.blockPosition());
+            List<BlockPos> surroundBlocks = PlayerUtil.getSurroundBlocks(mc.player.blockPosition());
 
             if (selfCenter.enabled) {
                 Comparator<BlockPos> byDistanceToPlayer = Comparator.comparingInt(blockPos -> (int)Vec3.atCenterOf(blockPos).distanceTo(mc.player.position()));
@@ -50,7 +50,7 @@ public class Surround extends Mod {
             }
 
             if (doublePlace.enabled) {
-                surroundBlocks.addAll(Player.getSurroundBlocks(mc.player.blockPosition(), 0));
+                surroundBlocks.addAll(PlayerUtil.getSurroundBlocks(mc.player.blockPosition(), 0));
             }
 
             boolean alreadySurrounded = true;
@@ -126,7 +126,7 @@ public class Surround extends Mod {
                 }
 
                 BlockHitResult blockHitResult = new BlockHitResult(new Vec3(surroundBlock.getX(), surroundBlock.getY(), surroundBlock.getZ()), Direction.UP, surroundBlock, false);
-                Player.lookAndPlace(blockHitResult, targetSlot, true, selfCenter.enabled);
+                PlayerUtil.lookAndPlace(blockHitResult, targetSlot, true, selfCenter.enabled);
             }
 
             if (!constant.enabled) {

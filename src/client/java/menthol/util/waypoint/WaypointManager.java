@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.core.BlockPos;
 import menthol.mod.mods.general.Toast;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 import menthol.util.toast.ToastWindowManager;
 
 import java.io.FileWriter;
@@ -37,7 +37,7 @@ public class WaypointManager {
 
     public static void add(String name) {
         BlockPos blockPos = mc.player.blockPosition();
-        add(name, Player.getDimension(), currentServer.ip, blockPos.getX(), blockPos.getY(), blockPos.getZ());
+        add(name, PlayerUtil.getDimension(), currentServer.ip, blockPos.getX(), blockPos.getY(), blockPos.getZ());
     }
 
     public static void add(Waypoint waypoint) {
@@ -59,7 +59,7 @@ public class WaypointManager {
     }
 
     public static void remove(String name) {
-        waypoints.removeIf(x -> x.name.equalsIgnoreCase(name) && x.dimension.equalsIgnoreCase(Player.getDimension()));
+        waypoints.removeIf(x -> x.name.equalsIgnoreCase(name) && x.dimension.equalsIgnoreCase(PlayerUtil.getDimension()));
         if (Toast.waypoint.enabled)
             ToastWindowManager.add(String.format("%s waypoint removed", name), (int)Toast.time.value * 20);
         WaypointManager.save();

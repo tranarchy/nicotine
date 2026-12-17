@@ -13,7 +13,7 @@ import menthol.mod.option.SliderOption;
 import menthol.mod.option.ToggleOption;
 import menthol.util.EventBus;
 import menthol.util.Message;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 import menthol.util.toast.ToastWindowManager;
 
 import java.util.ArrayList;
@@ -59,7 +59,7 @@ public class Toast extends Mod {
             if (!this.enabled || poppedTotems.value.equals("None"))
                 return true;
 
-            int totemCount = Player.totemPopCounter.get(event.player);
+            int totemCount = PlayerUtil.totemPopCounter.get(event.player);
 
             if (event.player == mc.player) {
                 if (!totemSelf.enabled)

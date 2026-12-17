@@ -92,7 +92,7 @@ public class LogoutESP extends Mod {
                 return true;
 
             for (AbstractClientPlayer player : loggedPlayers.keySet()) {
-                if (!Player.isPositionInRenderDistance(player.position()))
+                if (!PlayerUtil.isPositionInRenderDistance(player.position()))
                     continue;
 
                 if (showPlayer.enabled) {

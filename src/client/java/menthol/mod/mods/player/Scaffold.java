@@ -13,7 +13,7 @@ import menthol.mod.ModCategory;
 import menthol.mod.option.ToggleOption;
 import menthol.util.EventBus;
 import menthol.util.Keybind;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 import menthol.util.math.BoxUtil;
 
 import static menthol.util.Common.mc;
@@ -35,7 +35,7 @@ public class Scaffold extends Mod {
             if (Keybind.keyReleased(this, keybind.keyCode))
                 this.toggle();
 
-            if (!this.enabled || (!(mc.player.getMainHandItem().getItem() instanceof BlockItem) && !selectBlock.enabled) || Player.isBusy())
+            if (!this.enabled || (!(mc.player.getMainHandItem().getItem() instanceof BlockItem) && !selectBlock.enabled) || PlayerUtil.isBusy())
                 return true;
 
             BlockPos initPos = mc.player.blockPosition();
@@ -110,7 +110,7 @@ public class Scaffold extends Mod {
                 }
 
                 BlockHitResult blockHitResult = new BlockHitResult(new Vec3(placementPos.getX(), placementPos.getY(), placementPos.getZ()), scaffoldDirection, placementPos, false);
-                Player.lookAndPlace(lookAtPos, blockHitResult, targetSlot, true, false);
+                PlayerUtil.lookAndPlace(lookAtPos, blockHitResult, targetSlot, true, false);
             }
 
             return true;

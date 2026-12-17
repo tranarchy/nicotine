@@ -21,7 +21,7 @@ import menthol.mod.option.SliderOption;
 import menthol.mod.option.ToggleOption;
 import menthol.util.ColorUtil;
 import menthol.util.EventBus;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 import menthol.util.math.BoxUtil;
 import menthol.util.math.Boxf;
 import menthol.util.render.Render3D;
@@ -165,14 +165,14 @@ public class AutoCrystal extends Mod {
             if (!this.enabled)
                 return true;
 
-            AbstractClientPlayer nearestPlayer = Player.findNearestPlayer(true);
+            AbstractClientPlayer nearestPlayer = PlayerUtil.findNearestPlayer(true);
 
             if (nearestPlayer == null)
                 return true;
 
             for (Entity entity : mc.level.entitiesForRendering()) {
                 if (entity instanceof EndCrystal endCrystalEntity) {
-                    if (Player.isBusy() || !mc.player.isWithinEntityInteractionRange(endCrystalEntity, 0))
+                    if (PlayerUtil.isBusy() || !mc.player.isWithinEntityInteractionRange(endCrystalEntity, 0))
                         continue;
 
                     float dmg = calculateExplosionDamage(endCrystalEntity.position(), nearestPlayer);
@@ -184,7 +184,7 @@ public class AutoCrystal extends Mod {
                     if (delayLeft > 0)
                         continue;
 
-                    Player.lookAndAttack(endCrystalEntity);
+                    PlayerUtil.lookAndAttack(endCrystalEntity);
                     delayLeft = delay.value;
 
                     break;
@@ -234,7 +234,7 @@ public class AutoCrystal extends Mod {
                     }
                 }
 
-                if (placeDelayLeft <= 0 && !Player.isBusy()) {
+                if (placeDelayLeft <= 0 && !PlayerUtil.isBusy()) {
                     if (bestDamage >= minDamage.value) {
 
                         int targetSlot = -1;
@@ -253,7 +253,7 @@ public class AutoCrystal extends Mod {
 
                             if (placementDir != null) {
                                 BlockHitResult blockHitResult = new BlockHitResult(new Vec3(bestPlacementPos.getX(), bestPlacementPos.getY(), bestPlacementPos.getZ()), placementDir, bestPlacementPos, false);
-                                Player.lookAndPlace(blockHitResult, targetSlot, false, false);
+                                PlayerUtil.lookAndPlace(blockHitResult, targetSlot, false, false);
                                 placeDelayLeft = placeDelay.value;
                             }
                         }

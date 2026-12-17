@@ -2,7 +2,7 @@ package menthol.mixin;
 
 import net.minecraft.world.entity.LivingEntity;
 import menthol.mod.ModManager;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,7 +19,7 @@ public class LivingEntityMixin {
     @Inject(at = @At("TAIL"), method = "isFallFlying", cancellable = true)
     public void isFallFlying(CallbackInfoReturnable<Boolean> info) {
         if (wasGlidin && !info.getReturnValue() && ModManager.getMod("ElytraBounce").enabled) {
-            Player.startFlying();
+            PlayerUtil.startFlying();
             mc.player.startFallFlying();
         }
 

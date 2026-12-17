@@ -80,7 +80,7 @@ public class Waypoints extends Mod {
     private static Vec3 getAdjustedPosition(BlockPos pos) {
         Vec3 adjustedPosition = new Vec3(pos.getX(), pos.getY() + 3, pos.getZ());
 
-        if (!Player.isPositionInRenderDistance(adjustedPosition)) {
+        if (!PlayerUtil.isPositionInRenderDistance(adjustedPosition)) {
             adjustedPosition = mc.player.position().add(adjustedPosition.subtract(mc.player.position()).normalize().scale(mc.options.renderDistance().get() * 16));
         }
 
@@ -100,7 +100,7 @@ public class Waypoints extends Mod {
                 LinkedHashMap<String, Integer> texts = new LinkedHashMap<>();
                 BlockPos pos = new BlockPos(waypoint.x, waypoint.y, waypoint.z);
 
-                if (Player.getDimension().equals(waypoint.dimension)) {
+                if (PlayerUtil.getDimension().equals(waypoint.dimension)) {
                     texts.put(waypoint.name, nameRGB.getColor());
                     texts.put(String.format("%d %d %d", pos.getX(), pos.getY(), pos.getZ()), cordsRGB.getColor());
                     Render3D.drawTexts(event.submitNodeStorage, event.matrixStack, event.camera, getAdjustedPosition(pos), texts, scale.value, true);

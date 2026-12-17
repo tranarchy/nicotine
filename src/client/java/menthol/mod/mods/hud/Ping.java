@@ -10,7 +10,7 @@ import menthol.mod.ModCategory;
 import menthol.mod.mods.general.HUD;
 import menthol.mod.option.DropDownOption;
 import menthol.util.EventBus;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 
 import java.util.List;
 
@@ -38,7 +38,7 @@ public class Ping extends HUDMod {
                 return true;
 
             if (source.value.equals("Tab"))
-                pingVal = Player.getPing(mc.player);
+                pingVal = PlayerUtil.getPing(mc.player);
             else {
                 if (tick == 120) {
                     mc.getConnection().send(new ServerboundPingRequestPacket(System.nanoTime()));

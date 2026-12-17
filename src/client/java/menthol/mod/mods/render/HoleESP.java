@@ -10,7 +10,7 @@ import menthol.mod.Mod;
 import menthol.mod.ModCategory;
 import menthol.mod.option.SliderOption;
 import menthol.util.EventBus;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 import menthol.util.render.Render3D;
 import menthol.util.math.BoxUtil;
 
@@ -64,7 +64,7 @@ public class HoleESP extends Mod {
 
                         boolean allValidBlocks = true;
 
-                        for (BlockPos surroundPos : Player.getSurroundBlocks(pos, 1)) {
+                        for (BlockPos surroundPos : PlayerUtil.getSurroundBlocks(pos, 1)) {
                             if (!validBlocks.contains(mc.level.getBlockState(surroundPos).getBlock())) {
                                 allValidBlocks = false;
                                 break;

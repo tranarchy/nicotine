@@ -19,7 +19,7 @@ import menthol.mod.option.DropDownOption;
 import menthol.mod.option.ToggleOption;
 import menthol.util.EventBus;
 import menthol.util.Inventory;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 
 import java.util.Arrays;
 
@@ -68,7 +68,7 @@ public class KillAura extends Mod {
                         (entity instanceof AgeableMob && passive.enabled) ||
                         (entity instanceof NeutralMob && angerable.enabled)
                 ) {
-                    if (mc.player.isWithinEntityInteractionRange(entity, 0) && entity.isAlive() && delayLeft <= 0 && !Player.isBusy() && !entity.isInvulnerable() && !friendList.contains(entity.getUUID())) {
+                    if (mc.player.isWithinEntityInteractionRange(entity, 0) && entity.isAlive() && delayLeft <= 0 && !PlayerUtil.isBusy() && !entity.isInvulnerable() && !friendList.contains(entity.getUUID())) {
 
                         if (mc.player.onGround() && inAirOnly.enabled)
                             return true;
@@ -84,21 +84,21 @@ public class KillAura extends Mod {
 
                         switch (rotation.value) {
                             case "Revert":
-                                Player.lookAndAttack(entity);
+                                PlayerUtil.lookAndAttack(entity);
                                 break;
                             case "Stay":
-                                Player.lookAndAttack(entity, false);
+                                PlayerUtil.lookAndAttack(entity, false);
                                 break;
                             case "Target":
                                 if (mc.crosshairPickEntity == entity) {
-                                    Player.attack(entity);
-                                    Player.swingHand();
+                                    PlayerUtil.attack(entity);
+                                    PlayerUtil.swingHand();
                                     mc.player.connection.send(ServerboundPunchPacket.INSTANCE);
                                 }
                                 break;
                             case "None":
-                                Player.attack(entity);
-                                Player.swingHand();
+                                PlayerUtil.attack(entity);
+                                PlayerUtil.swingHand();
                                 mc.player.connection.send(ServerboundPunchPacket.INSTANCE);
                                 break;
                         }

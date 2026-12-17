@@ -4,7 +4,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import menthol.mod.Mod;
 import menthol.mod.ModCategory;
 import menthol.mod.option.SliderOption;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 
 import java.util.Arrays;
 
@@ -56,8 +56,8 @@ public class ExtraRange extends Mod {
         final double ENTITY_INTERACT_RANGE = 3.0;
 
         if (mc.level != null) {
-            Player.setAttribute(Attributes.BLOCK_INTERACTION_RANGE, BLOCK_INTERACT_RANGE + (this.enabled ? block.value : 0));
-            Player.setAttribute(Attributes.ENTITY_INTERACTION_RANGE, ENTITY_INTERACT_RANGE + (this.enabled ? entity.value : 0));
+            PlayerUtil.setAttribute(Attributes.BLOCK_INTERACTION_RANGE, BLOCK_INTERACT_RANGE + (this.enabled ? block.value : 0));
+            PlayerUtil.setAttribute(Attributes.ENTITY_INTERACTION_RANGE, ENTITY_INTERACT_RANGE + (this.enabled ? entity.value : 0));
         }
     }
 }

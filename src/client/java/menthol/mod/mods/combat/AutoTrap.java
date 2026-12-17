@@ -17,7 +17,7 @@ import menthol.mod.mods.render.LogoutESP;
 import menthol.mod.option.ToggleOption;
 import menthol.util.EventBus;
 import menthol.util.Message;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 import menthol.util.math.BoxUtil;
 
 import java.util.ArrayList;
@@ -38,12 +38,12 @@ public class AutoTrap extends Mod {
     @Override
     protected void init() {
         EventBus.register(ClientLevelTickEvent.class, event -> {
-            if (!this.enabled || Player.isBusy())
+            if (!this.enabled || PlayerUtil.isBusy())
                 return true;
 
             final double blockInteractionRange = mc.player.blockInteractionRange();
 
-            AbstractClientPlayer target = Player.findNearestPlayer(true);
+            AbstractClientPlayer target = PlayerUtil.findNearestPlayer(true);
 
             if (logoutSpot.enabled) {
                 for (AbstractClientPlayer loggedPlayer : LogoutESP.loggedPlayers.keySet()) {
@@ -58,8 +58,8 @@ public class AutoTrap extends Mod {
                 return true;
 
             if (mc.player.distanceTo(target) + 1 <= blockInteractionRange) {
-                List<BlockPos> surroundBlocks = Player.getSurroundBlocks(target.blockPosition());
-                surroundBlocks.addAll(Player.getSurroundBlocks(target.blockPosition(), 0));
+                List<BlockPos> surroundBlocks = PlayerUtil.getSurroundBlocks(target.blockPosition());
+                surroundBlocks.addAll(PlayerUtil.getSurroundBlocks(target.blockPosition(), 0));
 
                 boolean alreadySurrounded = true;
 
@@ -130,7 +130,7 @@ public class AutoTrap extends Mod {
                     }
 
                     BlockHitResult blockHitResult = new BlockHitResult(new Vec3(surroundBlock.getX(), surroundBlock.getY(), surroundBlock.getZ()), Direction.UP, surroundBlock, false);
-                    Player.lookAndPlace(blockHitResult, targetSlot, true, false);
+                    PlayerUtil.lookAndPlace(blockHitResult, targetSlot, true, false);
                 }
 
                 this.toggle();

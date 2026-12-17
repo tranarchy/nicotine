@@ -10,7 +10,7 @@ import menthol.mod.mods.render.ActiveSpawner;
 import menthol.mod.mods.render.Peek;
 import menthol.util.Common;
 import menthol.util.EventBus;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 import menthol.util.toast.ToastWindowManager;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
@@ -32,7 +32,7 @@ public class ConnectScreenMixin {
 
         Common.loadedChunks.clear();
         ActiveSpawner.activeSpawners.clear();
-        Player.totemPopCounter.clear();
+        PlayerUtil.totemPopCounter.clear();
         ToastWindowManager.clear();
 
         currentServer = serverData;

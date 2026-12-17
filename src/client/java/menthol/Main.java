@@ -20,7 +20,7 @@ public class Main implements ClientModInitializer {
 
 			ModManager.init();
 			CommandManager.init();
-			Player.init();
+			PlayerUtil.init();
             Keybind.init();
 			Settings.init();
 			WaypointManager.init();

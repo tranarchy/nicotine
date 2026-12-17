@@ -34,7 +34,7 @@ import java.util.List;
 import static menthol.util.Common.friendList;
 import static menthol.util.Common.mc;
 
-public class Player {
+public class PlayerUtil {
     public static HashMap<AbstractClientPlayer, Integer> totemPopCounter = new HashMap<>();
 
     private static boolean packetSneak = true;

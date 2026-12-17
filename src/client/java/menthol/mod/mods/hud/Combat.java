@@ -17,7 +17,7 @@ import menthol.mod.HUDMod;
 import menthol.mod.option.ToggleOption;
 import menthol.util.ColorUtil;
 import menthol.util.EventBus;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 import menthol.util.render.render2d.Render2D;
 import menthol.util.render.render2d.gui.screens.HUDScreen;
 import org.joml.Quaternionf;
@@ -90,7 +90,7 @@ public class Combat extends HUDMod {
             if (!this.enabled)
                 return true;
 
-            AbstractClientPlayer nearestPlayer = Player.findNearestPlayer(ignoreFriends.enabled);
+            AbstractClientPlayer nearestPlayer = PlayerUtil.findNearestPlayer(ignoreFriends.enabled);
 
             if (mc.gui.screen() instanceof HUDScreen)
                 nearestPlayer = mc.player;
@@ -138,7 +138,7 @@ public class Combat extends HUDMod {
                 playerInfo.add(String.format("%.1f %sblocks away", nearestPlayer.distanceTo(mc.player), ChatFormatting.WHITE));
 
             if (totemCount.enabled) {
-                int poppedTotems = Player.totemPopCounter.getOrDefault(nearestPlayer, 0);
+                int poppedTotems = PlayerUtil.totemPopCounter.getOrDefault(nearestPlayer, 0);
                 playerInfo.add(String.format("%d %spopped totems", poppedTotems, ChatFormatting.WHITE));
             }
 

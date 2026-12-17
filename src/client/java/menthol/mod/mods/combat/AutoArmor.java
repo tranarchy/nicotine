@@ -12,7 +12,7 @@ import menthol.mod.ModCategory;
 import menthol.util.EventBus;
 import menthol.util.Inventory;
 import menthol.util.Keybind;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 
 import java.util.List;
 
@@ -33,11 +33,11 @@ public class AutoArmor extends Mod {
                 return true;
 
             if (Keybind.keyReleased(keybind.name, true, keybind.keyCode, false)) {
-                Player.elytraSwap();
+                PlayerUtil.elytraSwap();
                 return true;
             }
 
-            List<ItemStack> armorItems = Player.getArmorItems();
+            List<ItemStack> armorItems = PlayerUtil.getArmorItems();
 
             if (!armorItems.contains(ItemStack.EMPTY))
                 return true;
@@ -61,7 +61,7 @@ public class AutoArmor extends Mod {
                     } else if (curItem == Items.ELYTRA && armorStack.getItem() == Items.ELYTRA) {
                         if (armorStack.getDamageValue() > curStack.getDamageValue() && armorStack.getDamageValue() == armorStack.getMaxDamage() - 1) {
                             Inventory.swap(i < 9 ? 36 + i : i, 9 - equipmentSlot);
-                            Player.startFlying();
+                            PlayerUtil.startFlying();
                         }
                     }
                 }

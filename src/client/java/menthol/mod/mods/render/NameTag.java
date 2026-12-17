@@ -13,7 +13,7 @@ import menthol.mod.option.RGBOption;
 import menthol.mod.option.SliderOption;
 import menthol.mod.option.ToggleOption;
 import menthol.util.EventBus;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 import menthol.util.render.Render3D;
 
 import java.util.*;
@@ -84,10 +84,10 @@ public class NameTag extends Mod {
                     secondaryText += String.format(" %d%sA%s", player.getArmorValue(), ChatFormatting.GOLD, ChatFormatting.RESET);
 
                 if (poppedTotem.enabled)
-                    secondaryText += String.format(" %d%sT%s", Player.totemPopCounter.getOrDefault(player, 0), ChatFormatting.DARK_PURPLE, ChatFormatting.RESET);
+                    secondaryText += String.format(" %d%sT%s", PlayerUtil.totemPopCounter.getOrDefault(player, 0), ChatFormatting.DARK_PURPLE, ChatFormatting.RESET);
 
                 if (ping.enabled)
-                    secondaryText += String.format(" %d%sms%s", Player.getPing(player), ChatFormatting.GREEN, ChatFormatting.RESET);
+                    secondaryText += String.format(" %d%sms%s", PlayerUtil.getPing(player), ChatFormatting.GREEN, ChatFormatting.RESET);
 
                 if (!secondaryText.isEmpty()) {
                     texts.put(secondaryText, infoColor);

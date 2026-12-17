@@ -12,7 +12,7 @@ import menthol.mod.ModCategory;
 import menthol.mod.option.SliderOption;
 import menthol.mod.option.ToggleOption;
 import menthol.util.EventBus;
-import menthol.util.Player;
+import menthol.util.PlayerUtil;
 
 import java.util.Arrays;
 import java.util.List;
@@ -53,7 +53,7 @@ public class ElytraBounce extends Mod {
             if (!this.enabled)
                 return true;
 
-            List<ItemStack> armorItems = Player.getArmorItems();
+            List<ItemStack> armorItems = PlayerUtil.getArmorItems();
 
             if (armorItems.get(2).getItem() != Items.ELYTRA || !mc.options.keyUp.isDown())
                 return true;
@@ -64,7 +64,7 @@ public class ElytraBounce extends Mod {
 
             if (!antiCheatTrigger) {
                 if (mc.options.keyJump.isDown() && !mc.player.isFallFlying()) {
-                    Player.startFlying();
+                    PlayerUtil.startFlying();
                 }
 
                 mc.options.keyJump.setDown(true);
@@ -81,7 +81,7 @@ public class ElytraBounce extends Mod {
 
             } else {
                 if (antiCheatDelay <= 0) {
-                    Player.startFlying();
+                    PlayerUtil.startFlying();
                     antiCheatTrigger = false;
                     antiCheatDelay = (int)acDelay.value;
                 } else {
