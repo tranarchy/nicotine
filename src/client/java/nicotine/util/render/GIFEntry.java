@@ -65,19 +65,16 @@ public class GIFEntry {
                 String identifierPath = String.format("gifimage%d", i);
                 Identifier identifier = Identifier.fromNamespaceAndPath(modMetadata.getName(), identifierPath);
 
-                NativeImage nativeImage = NativeImage.read(bytes);
-
-                TextureContents textureContents = new TextureContents(nativeImage, new TextureMetadataSection(false, false, MipmapStrategy.MEAN, 0.0F));
                 TextureProvider2d textureProvider2d = new TextureProvider2d() {
                   @Override
                   public TextureContents prepareState(final ResourceManager resourceManager, final Identifier identifier) throws IOException {
-                      return textureContents;
+                      return new TextureContents(NativeImage.read(bytes), new TextureMetadataSection(false, false, MipmapStrategy.MEAN, 0.0F));
                   }
                 };
 
                 mc.getTextureManager().registerProvider(identifier, textureProvider2d);
 
-                gifImages.add(new GIFEntry(identifier, nativeImage, bytes));
+                gifImages.add(new GIFEntry(identifier, NativeImage.read(bytes), bytes));
             }
 
             stream.close();
