@@ -1,6 +1,3 @@
-<p align="center">
-  <img width="128" height="128" alt="image" src="https://github.com/user-attachments/assets/c4120222-8826-43ef-802f-8721b64b0f80" />
-</p>
 <h3 align="center">menthol</h3>
 <p align="center">Minecraft utility mod for anarchy servers</p>
 
@@ -15,7 +12,7 @@ menthol doesn't depend on the Fabric API nor any other mod
 
 ## Preview
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/6654550b-3db6-4a6c-a3b0-e83439822535" />
+  <img src="https://github.com/user-attachments/assets/64e1743b-c59c-4af5-b35c-eabd329efbc5" />
 </p>
 
 ## Usage
@@ -48,6 +45,6 @@ You can change the keybind from the click GUI itself or via this command `.set g
 
 ## Other versions
 
-menthol is currently made for version **26.3**
+menthol is currently made for version **26.4**
 
 If you want to use menthol on a server that runs on another version you can use the [ViaFabricPlus](https://modrinth.com/mod/viafabricplus) mod
