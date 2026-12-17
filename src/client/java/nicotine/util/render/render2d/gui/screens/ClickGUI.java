@@ -142,12 +142,12 @@ public class ClickGUI extends BaseScreen {
         }
 
         for (ModOption modOption : selectedMod.modOptions) {
-            Style style = style().indent(2).padding(modOption.subOption ? padding + 5 : padding).hoverUnderLineColor(ColorUtil.ACTIVE_FOREGROUND_COLOR).id(modOption.id);
+            Style style = style().indent(2).padding(modOption.subOption ? padding + 5 : padding).id(modOption.id);
 
             switch (modOption) {
                 case ToggleOption tOption:
                     rowLayout(ctx, List.of(Layout.FILL_TEXT, Layout.FILL_TEXT), style().height(Layout.DEF_H));
-                    if (label(ctx, tOption.name, style).clicked || checkbox(ctx, tOption.enabled).clicked) tOption.toggle();
+                    if (label(ctx, tOption.name, style.hoverUnderLineColor(ColorUtil.ACTIVE_FOREGROUND_COLOR)).clicked || checkbox(ctx, tOption.enabled).clicked) tOption.toggle();
                     break;
 
                 case SliderOption sOption:
@@ -157,17 +157,19 @@ public class ClickGUI extends BaseScreen {
                     break;
 
                 case ClickOption cOption:
-                    if (label(ctx, cOption.name, style.indent(0)).clicked) cOption.click();
+                    rowLayout(ctx, List.of(Layout.FILL_TEXT), style().height(Layout.DEF_H));
+                    if (label(ctx, cOption.name, style.hoverUnderLineColor(ColorUtil.ACTIVE_FOREGROUND_COLOR)).clicked) cOption.click();
                     break;
 
                 case RGBOption rgbOption:
                     rowLayout(ctx, List.of(Layout.FILL_TEXT, 8), style().height(Layout.DEF_H));
-                    if (label(ctx, rgbOption.name, style).clicked) addSubWindow(ctx, new ColorSelection(ctx, rgbOption));
+                    if (label(ctx, rgbOption.name, style.hoverUnderLineColor(ColorUtil.ACTIVE_FOREGROUND_COLOR)).clicked) addSubWindow(ctx, new ColorSelection(ctx, rgbOption));
                     floatingRect(ctx, new Rect(ctx.body.x + ctx.body.w, ctx.body.y + 2, 8, 8), rgbOption.getColor(), ColorUtil.BORDER_COLOR, false);
                     break;
 
                 case ItemSelectionOption iOption:
-                    if (label(ctx, iOption.name, style).clicked && mc.level != null) addSubWindow(ctx, new ItemSelection(ctx, iOption));
+                    rowLayout(ctx, List.of(Layout.FILL_TEXT), style().height(Layout.DEF_H));
+                    if (label(ctx, iOption.name, style.hoverUnderLineColor(ColorUtil.ACTIVE_FOREGROUND_COLOR)).clicked && mc.level != null) addSubWindow(ctx, new ItemSelection(ctx, iOption));
                     break;
 
                 case DropDownOption dOption:
