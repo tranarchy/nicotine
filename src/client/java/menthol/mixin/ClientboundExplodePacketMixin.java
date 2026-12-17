@@ -1,0 +1,35 @@
+package menthol.mixin;
+
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundExplodePacket;
+import net.minecraft.world.phys.Vec3;
+import menthol.events.ExplosionKnockbackEvent;
+import menthol.util.EventBus;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(ClientboundExplodePacket.class)
+public class ClientboundExplodePacketMixin {
+
+    @Shadow
+    Vec3 center;
+
+    @Inject(at = @At("HEAD"), method = "handle", cancellable = true)
+    public void handle(ClientGamePacketListener clientGamePacketListener, CallbackInfo info) {
+        boolean result;
+
+        //if (center != null) {
+         //   Vec3 kb = center;
+        //    result = EventBus.post(new ExplosionKnockbackEvent(kb.x, kb.y, kb.z));
+        //} else {
+            result = EventBus.post(new ExplosionKnockbackEvent(0, 0, 0));
+        //}
+
+        if (!result) {
+            info.cancel();
+        }
+    }
+}

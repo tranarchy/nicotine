@@ -1,17 +1,17 @@
 <p align="center">
   <img width="128" height="128" alt="image" src="https://github.com/user-attachments/assets/c4120222-8826-43ef-802f-8721b64b0f80" />
 </p>
-<h3 align="center">nicotine</h3>
+<h3 align="center">menthol</h3>
 <p align="center">Minecraft utility mod for anarchy servers</p>
 
 
 ## About
 
-Not a fork! nicotine is a utility mod with its own click GUI, event system, command system and plenty of modules
+Not a fork! menthol is a utility mod with its own click GUI, event system, command system and plenty of modules
 
-nicotine only uses Blaze3D for rendering making it compatible with both the OpenGL and Vulkan backend
+menthol only uses Blaze3D for rendering making it compatible with both the OpenGL and Vulkan backend
 
-nicotine doesn't depend on the Fabric API nor any other mod
+menthol doesn't depend on the Fabric API nor any other mod
 
 ## Preview
 <p align="center">
@@ -24,7 +24,7 @@ Download the jar file from the [releases](https://github.com/tranarchy/nicotine/
 
 Then simply just move the jar file to your Minecraft mods folder
 
-Since nicotine is a Fabric mod you will also need the [Fabric Loader](https://fabricmc.net/)
+Since menthol is a Fabric mod you will also need the [Fabric Loader](https://fabricmc.net/)
 
 ## Building
 
@@ -48,6 +48,6 @@ You can change the keybind from the click GUI itself or via this command `.set g
 
 ## Other versions
 
-nicotine is currently made for version **26.3**
+menthol is currently made for version **26.3**
 
-If you want to use nicotine on a server that runs on another version you can use the [ViaFabricPlus](https://modrinth.com/mod/viafabricplus) mod
+If you want to use menthol on a server that runs on another version you can use the [ViaFabricPlus](https://modrinth.com/mod/viafabricplus) mod

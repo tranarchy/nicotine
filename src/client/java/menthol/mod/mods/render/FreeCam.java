@@ -1,0 +1,106 @@
+package menthol.mod.mods.render;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
+import net.minecraft.network.protocol.game.ServerboundPlayerAbilitiesPacket;
+import net.minecraft.world.phys.Vec3;
+import menthol.events.*;
+import menthol.mod.Mod;
+import menthol.mod.ModCategory;
+import menthol.mod.option.SliderOption;
+import menthol.util.EventBus;
+
+import static menthol.util.Common.mc;
+
+public class FreeCam extends Mod {
+
+    private Vec3 realPos;
+    private float realPitch;
+    private float realYaw;
+    private AvatarRenderState avatarRenderState;
+
+    private final SliderOption speed = new SliderOption(
+            "Speed",
+            0.5f,
+            0.05f,
+            1.0f,
+            true
+    );
+
+    public FreeCam() {
+        super(ModCategory.Render, "FreeCam");
+
+        this.keybind.keyCode = InputConstants.KEY_M;
+        this.addOptions(speed);
+    }
+
+    @Override
+    public void toggle() {
+        if (mc.player == null) {
+            this.enabled = false;
+            return;
+        }
+
+        mc.player.getAbilities().flying = !this.enabled;
+        mc.smartCull = this.enabled;
+        mc.gameRenderer.setRenderBlockOutline(this.enabled);
+
+        if (!this.enabled) {
+            realPos = mc.player.position();
+            realPitch = mc.player.getXRot();
+            realYaw = mc.player.getYRot();
+
+            avatarRenderState = (AvatarRenderState) mc.getEntityRenderDispatcher().getRenderer(mc.player).createRenderState(mc.player, 0);
+        } else {
+            mc.player.setDeltaMovement(Vec3.ZERO);
+            mc.player.snapTo(realPos, realYaw, realPitch);
+        }
+
+        this.enabled = !this.enabled;
+    }
+
+    @Override
+    protected void init() {
+        EventBus.register(PacketOutEvent.class, event -> {
+            if (!this.enabled)
+                return true;
+
+            if (event.packet instanceof ServerboundMovePlayerPacket)
+               return false;
+            else if (event.packet instanceof ServerboundPlayerAbilitiesPacket)
+               return false;
+
+            return true;
+        });
+
+        EventBus.register(ClientLevelTickEvent.class, event -> {
+            if (!this.enabled)
+                return true;
+
+            mc.player.getAbilities().setFlyingSpeed(speed.value);
+
+            return true;
+        });
+
+        EventBus.register(GetCollisionShapeEvent.class, event -> {
+            if (!this.enabled)
+                return true;
+
+            return false;
+        });
+
+        EventBus.register(RenderBeforeEvent.class, event -> {
+            if (!this.enabled)
+                return true;
+
+            Vec3 view = event.camera.position();
+            event.matrixStack.pushPose();
+            event.matrixStack.translate(-view.x, -view.y, -view.z);
+            mc.getEntityRenderDispatcher().submit(avatarRenderState, mc.gameRenderer.gameRenderState().levelRenderState.cameraRenderState, realPos.x, realPos.y, realPos.z, event.matrixStack, event.submitNodeStorage);
+            event.matrixStack.popPose();
+
+            return true;
+        });
+    }
+}

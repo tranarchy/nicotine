@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "nicotine",
+	"id": "menthol",
 	"version": "0.8.1",
-	"name": "nicotine",
+	"name": "menthol",
 	"description": "Utility mod for anarchy servers",
 	"authors": [
 		"tranarchy"
@@ -16,13 +16,13 @@
 	"environment": "client",
 	"entrypoints": {
 		"client": [
-			"nicotine.Main"
+			"menthol.Main"
 		]
 	},
 	"mixins": [
-		"nicotine.mixins.json"
+		"menthol.mixins.json"
 	],
-    "accessWidener": "nicotine.accesswidener",
+    "accessWidener": "menthol.accesswidener",
 	"depends": {
       "fabricloader": ">=0.20.1",
       "minecraft": "~26.4",

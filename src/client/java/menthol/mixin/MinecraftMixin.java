@@ -1,0 +1,39 @@
+package menthol.mixin;
+
+import net.minecraft.client.Minecraft;
+import menthol.events.ClientTickEvent;
+import menthol.events.FinishedLoadingEvent;
+import menthol.events.AllowsTelemetryEvent;
+import menthol.util.EventBus;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+
+@Mixin(Minecraft.class)
+public class MinecraftMixin {
+
+    @Shadow
+    private boolean gameLoadFinished;
+
+    @Inject(at = @At("TAIL"), method = "onResourceLoadFinished")
+    private void onResourceLoadFinished(CallbackInfo info) {
+        if (gameLoadFinished) {
+            EventBus.post(new FinishedLoadingEvent());
+        }
+    }
+
+    @Inject(at = @At("HEAD"), method = "tick")
+    public void tick(CallbackInfo info) {
+        EventBus.post(new ClientTickEvent());
+    }
+
+    @Inject(at = @At("RETURN"), method = "allowsTelemetry", cancellable = true)
+    public void allowsTelemetry(CallbackInfoReturnable<Boolean> info) {
+        boolean result = EventBus.post(new AllowsTelemetryEvent());
+        info.setReturnValue(result);
+    }
+}

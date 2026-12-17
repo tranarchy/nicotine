@@ -1,0 +1,18 @@
+package menthol.events;
+
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.Camera;
+import net.minecraft.client.renderer.SubmitNodeStorage;
+
+public class RenderEvent {
+    public final Camera camera;
+    public final PoseStack matrixStack;
+    public SubmitNodeStorage submitNodeStorage;
+
+    public RenderEvent(Camera camera, PoseStack matrixStack, SubmitNodeStorage submitNodeStorage) {
+        this.camera = camera;
+        this.matrixStack = matrixStack;
+        this.submitNodeStorage = submitNodeStorage;
+    }
+}

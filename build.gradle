@@ -21,7 +21,7 @@ repositories {
 loom {
     splitEnvironmentSourceSets()
 
-    accessWidenerPath = file("src/client/resources/nicotine.accesswidener")
+    accessWidenerPath = file("src/client/resources/menthol.accesswidener")
 
     mods {
         "modid" {

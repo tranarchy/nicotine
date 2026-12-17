@@ -1,0 +1,48 @@
+package menthol.command;
+
+import menthol.command.commands.*;
+import menthol.events.SendMessageEvent;
+import menthol.util.EventBus;
+import menthol.util.Message;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public class CommandManager {
+    public static final List<Command> commands = new ArrayList<>();
+    public static String prefix = ".";
+
+    public static void add(Command command) {
+        commands.add(command);
+    }
+
+    public static void init() {
+        add(new Help());
+        add(new Prefix());
+        add(new Mods());
+        add(new Set());
+        add(new Connect());
+        add(new Echest());
+        add(new Wp());
+        add(new Friend());
+
+        EventBus.register(SendMessageEvent.class, event -> {
+            if (!event.content.startsWith(prefix))
+                return true;
+
+            String commandString = event.content.substring(1).toLowerCase();
+            String[] splitCommand = commandString.split(" ");
+
+            Optional<Command> command = commands.stream().filter(x -> x.name.equals(splitCommand[0])).findFirst();
+
+            if (command.isPresent()) {
+                command.get().trigger(splitCommand);
+            } else {
+                Message.sendWarning("Bad command! (.help)");
+            }
+
+            return false;
+        });
+    }
+}
