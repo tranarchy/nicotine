@@ -17,7 +17,7 @@ menthol doesn't depend on the Fabric API nor any other mod
 
 ## Usage
 
-Download the jar file from the [releases](https://github.com/tranarchy/nicotine/releases) section or build the project from source yourself
+Download the jar file from the [releases](https://github.com/tranarchy/menthol/releases) section or build the project from source yourself
 
 Then simply just move the jar file to your Minecraft mods folder
 
@@ -45,6 +45,6 @@ You can change the keybind from the click GUI itself or via this command `.set g
 
 ## Other versions
 
-menthol is currently made for version **26.4**
+menthol is currently made for version **26.4.x**
 
 If you want to use menthol on a server that runs on another version you can use the [ViaFabricPlus](https://modrinth.com/mod/viafabricplus) mod
